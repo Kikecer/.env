@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Frontend básico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      margin-top: 20px;
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Frontend básico 🚀</h1>
+  <button id="btnFetch">Obtener configuración</button>
+
+  <pre id="resultado">Esperando datos...</pre>
+
+  <script>
+    const btn = document.getElementById("btnFetch");
+    const resultado = document.getElementById("resultado");
+
+    btn.addEventListener("click", async () => {
+      try {
+        const response = await fetch("/api/config");
+        const data = await response.json();
+
+        resultado.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultado.textContent = "Error al obtener datos";
+        console.error(error);
+      }
+    });
+  </script>
+
+</body>
+</html>
